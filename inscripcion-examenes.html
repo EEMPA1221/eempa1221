@@ -2006,11 +2006,20 @@ function generarActaPDFConDatos(ins, materia, curso, modalidad, titulo, docentes
   const modalidadStr = (modalidad && modalidad !== 'Todas') ? modalidad : '—';
   const cursoStr = curso && curso !== 'Todos' ? curso : '—';
 
-  // Fecha descompuesta
-  const fechaObj = new Date();
-  const diaStr  = String(fechaObj.getDate()).padStart(2, '0');
-  const mesStr  = fechaObj.toLocaleString('es-AR', { month: 'long' });
-  const anioStr = String(fechaObj.getFullYear());
+  // Fecha descompuesta — usa la fecha pasada como parámetro (dd/mm/yyyy)
+  let diaStr, mesStr, anioStr;
+  if (fecha && /\d{2}\/\d{2}\/\d{4}/.test(fecha)) {
+    const partes = fecha.split('/');
+    const fechaObj = new Date(Number(partes[2]), Number(partes[1]) - 1, Number(partes[0]));
+    diaStr  = partes[0];
+    mesStr  = fechaObj.toLocaleString('es-AR', { month: 'long' });
+    anioStr = partes[2];
+  } else {
+    const fechaObj = new Date();
+    diaStr  = String(fechaObj.getDate()).padStart(2, '0');
+    mesStr  = fechaObj.toLocaleString('es-AR', { month: 'long' });
+    anioStr = String(fechaObj.getFullYear());
+  }
 
   // Docentes formateados
   const docentesLista = docentes.filter(d => d);
@@ -2670,4 +2679,4 @@ document.addEventListener('firebase-ready', () => {
 });
 </script>
 </body>
-</html>
+  </html>
