@@ -2009,16 +2009,21 @@ function generarActaPDFConDatos(ins, materia, curso, modalidad, titulo, docentes
   // Fecha descompuesta — usa la fecha pasada como parámetro (dd/mm/yyyy)
   let diaStr, mesStr, anioStr;
   if (fecha && /\d{2}\/\d{2}\/\d{4}/.test(fecha)) {
-    const partes = fecha.split('/');
-    const fechaObj = new Date(Number(partes[2]), Number(partes[1]) - 1, Number(partes[0]));
-    diaStr  = partes[0];
-    mesStr  = fechaObj.toLocaleString('es-AR', { month: 'long' });
-    anioStr = partes[2];
+  const meses = ['enero','febrero','marzo','abril','mayo','junio',
+                'julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+  const valorInput = document.getElementById('acta-fecha')?.value;
+
+  if (valorInput) {
+    const [anio, mes, dia] = valorInput.split('-');
+    diaStr  = String(Number(dia));
+    mesStr  = meses[Number(mes) - 1];
+    anioStr = anio;
   } else {
-    const fechaObj = new Date();
-    diaStr  = String(fechaObj.getDate()).padStart(2, '0');
-    mesStr  = fechaObj.toLocaleString('es-AR', { month: 'long' });
-    anioStr = String(fechaObj.getFullYear());
+    const hoy = new Date();
+    diaStr  = String(hoy.getDate());
+    mesStr  = meses[hoy.getMonth()];
+    anioStr = String(hoy.getFullYear());
   }
 
   // Docentes formateados
