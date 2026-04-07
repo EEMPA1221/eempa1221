@@ -2006,14 +2006,12 @@ function generarActaPDFConDatos(ins, materia, curso, modalidad, titulo, docentes
   const modalidadStr = (modalidad && modalidad !== 'Todas') ? modalidad : '—';
   const cursoStr = curso && curso !== 'Todos' ? curso : '—';
 
-  // Fecha descompuesta — usa la fecha pasada como parámetro (dd/mm/yyyy)
-  let diaStr, mesStr, anioStr;
-  if (fecha && /\d{2}\/\d{2}\/\d{4}/.test(fecha)) {
+  // CORRECCIÓN: leer fecha directamente del input (formato YYYY-MM-DD) sin usar
+  // new Date() para evitar desfase por zona horaria.
   const meses = ['enero','febrero','marzo','abril','mayo','junio',
-                'julio','agosto','septiembre','octubre','noviembre','diciembre'];
-
-  const valorInput = document.getElementById('acta-fecha')?.value;
-
+                 'julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  let diaStr, mesStr, anioStr;
+  const valorInput = document.getElementById('acta-fecha') ? document.getElementById('acta-fecha').value : '';
   if (valorInput) {
     const [anio, mes, dia] = valorInput.split('-');
     diaStr  = String(Number(dia));
@@ -2684,4 +2682,4 @@ document.addEventListener('firebase-ready', () => {
 });
 </script>
 </body>
-  </html>   
+</html>
